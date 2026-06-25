@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#ccc;font-family:'Times New Roman',Times,serif;}
+
+/* ── PAGE: A4 portrait 595×842pt at 1.5× = 893×1263px ── */
+.page{
+  width:893px;min-height:1263px;background:#fff;
+  position:relative;overflow:hidden;margin:24px auto;
+}
+
+/* ══════════════════════════════════════
+   EXACT CANVA BACKGROUND SVG SWOOSH
+   Matches the template: dark navy top-left block
+   + teal+green flowing ribbon curves top-right
+   + small page number top-right
+══════════════════════════════════════ */
+.bg-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+/* ── CONTENT LAYER ── */
+.pg{position:relative;z-index:1;padding:42px 44px 32px 44px;}
+
+/* ── PAGE NUMBER (top-right, small, navy) ── */
+.pgn{
+  position:absolute;top:16px;right:22px;
+  font-family:'Times New Roman',Times,serif;
+  font-size:13px;color:#0D2055;z-index:5;font-weight:normal;
+}
+
+/* ── SECTION HEADING: dark blue, Times New Roman 14pt bold, underline ── */
+.h1{
+  font-size:20px;font-weight:bold;color:#0D2055;
+  border-bottom:1.5px solid #0D2055;padding-bottom:4px;
+  margin-bottom:8px;line-height:1.2;
+  font-family:'Times New Roman',Times,serif;
+}
+.h2{
+  font-size:15px;font-weight:bold;color:#0D2055;
+  margin:10px 0 5px 0;font-family:'Times New Roman',Times,serif;
+}
+
+/* ── BODY TEXT ── */
+.p{
+  font-size:13.5px;color:#111;line-height:1.55;
+  text-align:justify;margin-bottom:7px;
+  font-family:'Times New Roman',Times,serif;
+}
+
+/* ── TABLE ── */
+table{width:100%;border-collapse:collapse;font-family:'Times New Roman',Times,serif;font-size:12.5px;}
+th{background:#0D2055;color:#fff;padding:7px 9px;text-align:left;font-size:12.5px;font-weight:bold;border:1px solid #0D2055;}
+td{padding:6px 9px;border:1px solid #c0cede;vertical-align:top;line-height:1.4;color:#111;}
+tr:nth-child(odd) td{background:#f0f4fa;}
+tr:nth-child(even) td{background:#fff;}
+.tb{font-weight:bold;color:#0D2055;}
+
+/* ── ILLUSTRATION BOX ── */
+.ibox{border:1px solid #0D2055;border-radius:3px;overflow:hidden;margin:8px 0;}
+.ibox-h{background:#0D2055;color:#fff;font-size:12px;font-weight:bold;padding:5px 12px;display:flex;align-items:center;gap:7px;}
+.ibox-b{background:#e6edf8;padding:9px 12px;font-size:12.5px;color:#111;line-height:1.5;font-style:italic;text-align:justify;}
+
+/* ── STEPS BOX ── */
+.sbox{background:#f0f4fa;border-left:3px solid #1B6F9A;padding:9px 13px;margin:7px 0;border-radius:0 4px 4px 0;}
+.sbox-t{font-weight:bold;color:#0D2055;font-size:13px;margin-bottom:6px;}
+.sli{display:flex;gap:7px;margin-bottom:5px;align-items:flex-start;}
+.sli-d{color:#1B6F9A;font-size:14px;flex-shrink:0;line-height:1.3;}
+.sli-t{font-size:12.5px;color:#111;line-height:1.45;text-align:justify;}
+
+/* ── NOTE BOX ── */
+.nbox{background:#fdf6e3;border-left:3px solid #b07d00;padding:8px 12px;margin:7px 0;font-size:12.5px;color:#222;line-height:1.45;font-style:italic;border-radius:0 4px 4px 0;}
+.nb{font-weight:bold;font-style:normal;color:#6b4d00;}
+
+/* ── INSIGHT STRIP ── */
+.ins{border:1.5px solid #0D2055;border-radius:4px;padding:8px 13px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;}
+.ins-l{font-weight:bold;color:#0D2055;font-size:12.5px;white-space:nowrap;}
+.ins-t{font-size:12.5px;color:#111;line-height:1.45;}
+
+/* ── FLOW STEPS ── */
+.fw{display:flex;flex-direction:column;}
+.fs{padding:7px 14px;text-align:center;font-size:12.5px;font-weight:bold;color:#fff;font-family:'Times New Roman',Times,serif;}
+.fs.n{background:#0D2055;}
+.fs.t{background:#1B6F9A;}
+.fa{text-align:center;color:#1B6F9A;font-size:16px;line-height:1;background:#fff;padding:1px 0;}
+
+/* ── CARD ── */
+.card{border:1px solid #c0cede;border-radius:4px;padding:10px 12px;background:#f8fafd;}
+.card-n{font-size:20px;font-weight:bold;color:#1B6F9A;opacity:.55;font-family:'Times New Roman',Times,serif;line-height:1;margin-bottom:3px;}
+.card-t{font-size:12.5px;font-weight:bold;color:#0D2055;margin-bottom:4px;}
+.card-p{font-size:11.5px;color:#333;line-height:1.4;}
+
+/* ── STAT BOX ── */
+.sb{background:#0D2055;border-radius:6px;padding:12px 10px;text-align:center;flex:1;}
+.sb-n{font-size:22px;font-weight:bold;color:#6ec6e0;line-height:1;margin-bottom:4px;}
+.sb-l{font-size:10.5px;color:rgba(255,255,255,.82);line-height:1.3;}
+
+/* ── DECISION STEPS ── */
+.ds{padding:8px 14px;font-size:12.5px;color:#111;border:1px solid #0D2055;border-radius:3px;background:#f0f4fa;margin-bottom:2px;}
+.ds:nth-child(even){background:#dce7f3;}
+.da{text-align:center;color:#0D2055;font-size:15px;margin:1px 0;}
+
+/* ── TWO/THREE COL ── */
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+
+/* ── COVER ── */
+.cover{width:893px;min-height:1263px;position:relative;overflow:hidden;background:#0D2055;margin:24px auto;}
+
+/* ── DARK SECTION TITLE PAGE ── */
+.dark-page{width:893px;min-height:1263px;position:relative;overflow:hidden;background:#0D2055;margin:24px auto;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+  REUSABLE SVG BACKGROUND — exact match to Canva template
+  White page + dark navy block top-left (chapter number area)
+  + teal flowing curves + green/lime accent ribbon top-right
+══════════════════════════════════════════════════════ -->
+
+<!-- ╔══════════════════════════════════════════════════╗
+     ║  PAGE 1 — COVER (full dark navy, match existing) ║
+     ╚══════════════════════════════════════════════════╝ -->
+<div class="cover" data-document-role="page" data-label="Chapter 09 Cover">
+  <!-- Background swoosh matching template -->
+  <svg style="position:absolute;top:0;right:0;width:460px;height:360px;" viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg">
+    <path d="M460,0 L460,360 L300,360 C340,300 310,240 350,180 C390,120 430,80 460,0Z" fill="#1A3A70" opacity="0.5"/>
+    <path d="M460,0 C420,30 370,10 340,60 C310,110 345,175 310,260 C295,300 270,330 250,360 L460,360Z" fill="#1B6F9A" opacity="0.45"/>
+    <path d="M460,0 C440,20 420,5 405,40 C388,78 405,130 385,230 C375,275 360,320 345,360 L460,360Z" fill="#1fb8c8" opacity="0.35"/>
+    <path d="M460,0 C452,14 445,3 440,28 C433,55 442,100 428,200 C420,255 408,310 398,360 L460,360Z" fill="#6dd9a0" opacity="0.4"/>
+    <path d="M460,0 C456,10 452,2 450,18 C446,40 451,80 440,175 C434,228 424,285 416,360 L460,360Z" fill="#b8f0a0" opacity="0.3"/>
+  </svg>
+  <!-- Chapter num ghost -->
+  <div style="position:absolute;top:42%;left:44px;font-size:110px;font-weight:bold;color:rgba(255,255,255,0.1);font-family:'Times New Roman',Times,serif;line-height:1;">09</div>
+  <!-- Left content -->
+  <div style="position:absolute;bottom:110px;left:50px;right:360px;">
+    <div style="font-size:12px;color:#6dd9a0;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-family:'Times New Roman',Times,serif;">Chapter</div>
+    <div style="font-size:34px;font-weight:bold;color:#fff;line-height:1.2;margin-bottom:8px;font-family:'Times New Roman',Times,serif;">Types of Cyber Crime:</div>
+    <div style="font-size:20px;color:#6ec6e0;font-style:italic;margin-bottom:14px;font-family:'Times New Roman',Times,serif;">A Decision-Maker's Guide</div>
+    <div style="width:60px;height:3px;background:#6ec6e0;margin-bottom:14px;"></div>
+    <div style="font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.6;font-family:'Times New Roman',Times,serif;">Cybercrime is not a single offence but a family of distinct wrongs, each with its own legal elements, applicable statutes, and available remedies under Indian law.</div>
+  </div>
+  <!-- Right panel -->
+  <div style="position:absolute;right:0;top:0;bottom:0;width:330px;background:rgba(255,255,255,.06);border-left:1px solid rgba(255,255,255,.1);padding:190px 32px 48px 32px;display:flex;flex-direction:column;justify-content:center;">
+    <div style="font-size:11px;font-weight:bold;color:#6ec6e0;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(110,198,224,.3);font-family:'Times New Roman',Times,serif;">In This Chapter</div>
+    <div style="display:flex;gap:9px;margin-bottom:13px;"><div style="color:#6ec6e0;font-size:14px;flex-shrink:0;margin-top:2px;">▶</div><div style="font-size:12px;color:rgba(255,255,255,.85);line-height:1.5;font-family:'Times New Roman',Times,serif;">The legal anatomy of financial fraud, data theft, ransomware, identity theft, cyber harassment, deepfakes, insider threats and online defamation</div></div>
+    <div style="display:flex;gap:9px;margin-bottom:13px;"><div style="color:#6ec6e0;font-size:14px;flex-shrink:0;margin-top:2px;">▶</div><div style="font-size:12px;color:rgba(255,255,255,.85);line-height:1.5;font-family:'Times New Roman',Times,serif;">The provisions of the IT Act, 2000, the BNS, 2023 and the DPDP Act, 2023 that apply to each scenario</div></div>
+    <div style="display:flex;gap:9px;margin-bottom:13px;"><div style="color:#6ec6e0;font-size:14px;flex-shrink:0;margin-top:2px;">▶</div><div style="font-size:12px;color:rgba(255,255,255,.85);line-height:1.5;font-family:'Times New Roman',Times,serif;">Available remedies — criminal, civil, and regulatory — and how to choose between them</div></div>
+    <div style="display:flex;gap:9px;"><div style="color:#6ec6e0;font-size:14px;flex-shrink:0;margin-top:2px;">▶</div><div style="font-size:12px;color:rgba(255,255,255,.85);line-height:1.5;font-family:'Times New Roman',Times,serif;">How cybercrime intersects with consumer protection and sectoral regulatory frameworks</div></div>
+  </div>
+</div>
+
+<!-- PAGES 2–14: White background with exact Canva swoosh -->
+<!-- SVG macro — reused inline on each page -->
+
+<!-- ╔══════════════════╗
+     ║  PAGE 2 — 9.1   ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.1 Cybercrime">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg">
+    <!-- Dark navy block top-left (chapter/section indicator area) -->
+    <rect x="0" y="0" width="200" height="180" fill="#0D2055" opacity="0.08" rx="0"/>
+    <!-- Teal ribbon curves top-right — exact match to Canva template -->
+    <path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/>
+    <path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/>
+    <path d="M893,0 C878,18 860,5 848,38 C835,72 850,125 830,240 C818,295 800,345 782,400 L893,400Z" fill="#1fb8c8" opacity="0.15"/>
+    <path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/>
+    <path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/>
+  </svg>
+  <div class="pgn">02</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.1&nbsp; Cybercrime</div>
+    <p class="p">Cybercrime is not a single offence but a family of distinct wrongs, each with its own legal elements, applicable statutes, and available remedies. Indian law addresses these wrongs primarily through the Information Technology Act, 2000 ("IT Act"), the Bharatiya Nyaya Sanhita, 2023 ("BNS"), and the Digital Personal Data Protection Act, 2023 ("DPDP Act"), read alongside sectoral regulations and, where applicable, the Consumer Protection Act, 2019. Understanding which category of cybercrime is involved is, therefore, the first step toward identifying the correct legal response.</p>
+    <p class="p">The principal categories examined in this chapter are: financial fraud and digital payment scams; data theft and unauthorised access; ransomware and malware attacks; identity theft and impersonation; cyber harassment and deepfakes; insider threats and cloud security incidents; and online defamation. These categories are not mutually exclusive — a single phishing attack that steals credentials, drains a bank account, and exposes customer data may simultaneously engage provisions across multiple categories and multiple statutes.</p>
+    <p class="p">Each category is set out in plain language, followed by the relevant statutory provisions, illustrative scenarios, and remedies available under Indian law. The chapter concludes with an account of how these categories intersect with general criminal law, consumer protection, and sectoral regulatory frameworks.</p>
+    <div class="h2">Principal Categories of Cybercrime</div>
+    <div class="c3">
+      <div class="card"><div class="card-n">01</div><div class="card-t">Financial Fraud &amp; Digital Payment Scams</div><div class="card-p">Largest category by volume — UPI fraud, phishing, digital arrest, investment scams, SIM swap</div></div>
+      <div class="card"><div class="card-n">02</div><div class="card-t">Data Theft &amp; Unauthorised Access</div><div class="card-p">Copying, extracting or transferring data without consent; entry into systems without permission</div></div>
+      <div class="card"><div class="card-n">03</div><div class="card-t">Ransomware &amp; Malware Attacks</div><div class="card-p">Software designed to damage, disrupt or gain unauthorised access; encryption for extortion</div></div>
+    </div>
+    <div class="c3" style="margin-top:8px;">
+      <div class="card"><div class="card-n">04</div><div class="card-t">Identity Theft &amp; Impersonation</div><div class="card-p">Fraudulent use of identifiers — Aadhaar, PAN, credentials; fake profiles and websites</div></div>
+      <div class="card"><div class="card-n">05</div><div class="card-t">Cyber Harassment &amp; Deepfakes</div><div class="card-p">Online stalking, threatening messages, non-consensual images; AI-generated synthetic content</div></div>
+      <div class="card"><div class="card-n">06</div><div class="card-t">Insider Threats &amp; Cloud Security</div><div class="card-p">Misuse of authorised access; cloud misconfiguration and the shared responsibility model</div></div>
+    </div>
+    <div class="ins" style="margin-top:10px;">
+      <div><div class="ins-l">KEY INSIGHT</div><div class="ins-t">One cyber incident can simultaneously engage provisions across multiple categories and multiple statutes — identification of the correct category is the essential first step toward a coordinated legal and business response.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 3 — 9.2   ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.2 Financial Fraud — Common Forms">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C878,18 860,5 848,38 C835,72 850,125 830,240 C818,295 800,345 782,400 L893,400Z" fill="#1fb8c8" opacity="0.15"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">03</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.2&nbsp; Financial Fraud and Digital Payment Scams</div>
+    <p class="p">Financial fraud is, by volume, the largest category of cybercrime complaints in India. The National Cyber Crime Reporting Portal (cybercrime.gov.in), operated by the Indian Cyber Crime Coordination Centre (I4C) under the Ministry of Home Affairs, recorded a sharp rise in incident reports between 2021 and 2024, the majority relating to financial fraud. Through the Citizen Financial Cyber Fraud Reporting and Management System (CFCFRMS), banks can freeze funds in a fraudulent account before withdrawal. By late 2025, this system had enabled saving of several thousand crores of rupees across lakhs of complaints, where reports were made through the 1930 helpline or the National Cyber Crime Reporting Portal.</p>
+    <!-- Stat row -->
+    <div style="display:flex;gap:10px;margin:8px 0;">
+      <div class="sb"><div class="sb-n">1930</div><div class="sb-l">National Cyber Crime Helpline — report fraud immediately</div></div>
+      <div class="sb"><div class="sb-n">₹36.45L</div><div class="sb-l">Complaints on NCRP portal (as of February 2025)</div></div>
+      <div class="sb"><div class="sb-n">72.6%</div><div class="sb-l">Fraud-motivated cybercrime cases in India (2024)</div></div>
+    </div>
+    <div class="h2">▶ Common Forms of Digital Payment Fraud</div>
+    <table>
+      <thead><tr><th style="width:30%">Type of Fraud</th><th>How it Operates</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">UPI / QR Code Fraud</td><td>Victim is induced to scan a QR code or approve a UPI collect request believing it will result in receipt of money; the transaction in fact debits the victim's account.</td></tr>
+        <tr><td class="tb">Phishing &amp; Vishing</td><td>Fraudster sends a fake SMS, email or call impersonating a bank, asking the victim to share OTP, PIN, or card details, or to click a malicious link.</td></tr>
+        <tr><td class="tb">Digital Arrest Scams</td><td>Fraudsters impersonate police, customs or enforcement officials over video call, falsely claiming the victim is under investigation, and coerce transfer of funds to 'safe' accounts.</td></tr>
+        <tr><td class="tb">Investment &amp; Loan App Frauds</td><td>Victims are lured via social media into fake trading platforms showing inflated returns, or unauthorised lending apps that disburse loans at exorbitant interest and harass borrowers.</td></tr>
+        <tr><td class="tb">SIM Swap / Card Skimming</td><td>Fraudster obtains a duplicate SIM or skims card data to intercept OTPs and conduct unauthorised transactions.</td></tr>
+      </tbody>
+    </table>
+    <div class="nbox" style="margin-top:7px;"><span class="nb">Supreme Court:</span> The Supreme Court has taken judicial notice of 'digital arrest' scams in suo motu WP (Crl) No. 03/2025, directing coordinated action by law enforcement, banks and telecom operators.</div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 4 — 9.2b  ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.2 Legal Framework — Financial Fraud">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">04</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h2">▶ Legal Framework Applicable to Financial Cyber Fraud</div>
+    <p class="p" style="margin-bottom:6px;">Financial fraud committed through digital means typically attracts a combination of provisions under the IT Act and the Bharatiya Nyaya Sanhita, 2023 ("BNS"), which replaced the Indian Penal Code with effect from 1 July 2024.</p>
+    <table>
+      <thead><tr><th style="width:34%">Provision</th><th>Relevance to Financial Cyber Fraud</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">Section 66C, IT Act</td><td>Identity theft — fraudulent or dishonest use of another person's identification feature (e.g., card number, login credentials).</td></tr>
+        <tr><td class="tb">Section 66D, IT Act</td><td>Cheating by personation using a computer resource — covers most phishing and impersonation-based frauds.</td></tr>
+        <tr><td class="tb">Section 318, BNS</td><td>Cheating — dishonestly inducing a person to deliver property (i.e., money) by deception.</td></tr>
+        <tr><td class="tb">Section 319, BNS</td><td>Cheating by personation — includes creating a fake online identity, profile, email or website to cheat another person.</td></tr>
+        <tr><td class="tb">Section 111, BNS</td><td>Organised crime — applicable where cyber fraud is conducted by an organised syndicate operating across States or borders.</td></tr>
+        <tr><td class="tb">Section 3(5), IT Act read with BNS provisions on conspiracy and abetment</td><td>Where multiple persons act in concert, common in call-centre-based fraud operations.</td></tr>
+      </tbody>
+    </table>
+    <div class="ibox" style="margin-top:10px;">
+      <div class="ibox-h"><svg width="13" height="13" viewBox="0 0 20 20" fill="white"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="white" stroke-width="1.8"/><line x1="5" y1="7" x2="15" y2="7" stroke="white" stroke-width="1.4"/><line x1="5" y1="10" x2="15" y2="10" stroke="white" stroke-width="1.4"/><line x1="5" y1="13" x2="11" y2="13" stroke="white" stroke-width="1.4"/></svg> Illustration</div>
+      <div class="ibox-b">A caller poses as a customs officer, claiming a parcel in the victim's name contains contraband, and via a staged video call with persons in police uniform, demands funds be transferred to a 'verification account' to avoid arrest. This attracts Section 66D of the IT Act (cheating by personation using a computer resource) and Section 319 of the BNS (cheating by personation), and Section 111 of the BNS if traced to an organised syndicate.</div>
+    </div>
+    <div class="sbox" style="margin-top:8px;">
+      <div class="sbox-t">Immediate Steps</div>
+      <div class="sli"><div class="sli-d">•</div><div class="sli-t">Call <strong>1930</strong> or report on cybercrime.gov.in immediately — the chance of freezing funds reduces with every hour.</div></div>
+      <div class="sli"><div class="sli-d">•</div><div class="sli-t">Notify the bank/payment gateway in writing to flag the transaction and request a freeze on the beneficiary account.</div></div>
+      <div class="sli"><div class="sli-d">•</div><div class="sli-t">Preserve all communications (SMS, recordings, screenshots, transaction IDs) as evidence.</div></div>
+      <div class="sli"><div class="sli-d">•</div><div class="sli-t">If an employee was targeted via the organisation's official channels, also treat the matter as a potential personal data breach under the DPDP Act.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 5 — 9.3   ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.3 Data Theft and Unauthorised Access">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">05</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.3&nbsp; Data Theft and Unauthorised Access</div>
+    <p class="p">Data theft refers to the unauthorised copying, extraction, or transfer of data, personal data, trade secrets, or confidential business information, without the consent of the owner. Unauthorised access refers more broadly to entry into a computer, computer system or computer network without permission, irrespective of whether data is actually copied.</p>
+    <div class="c2" style="gap:16px;align-items:start;">
+      <div>
+        <div class="h2">▶ How Unauthorised Access Typically Occurs</div>
+        <div class="fw">
+          <div class="fs n">🔍 Reconnaissance: Attacker identifies weak credentials or vulnerabilities</div>
+          <div class="fa">↓</div>
+          <div class="fs t">🔓 Initial Access: Stolen credentials or exploited software vulnerability</div>
+          <div class="fa">↓</div>
+          <div class="fs n">⬆ Privilege Escalation: Attacker gains higher-level access</div>
+          <div class="fa">↓</div>
+          <div class="fs t">📤 Data Exfiltration: Data is copied or transmitted out</div>
+          <div class="fa">↓</div>
+          <div class="fs n">💰 Monetisation: Data sold, used for fraud, or held for ransom</div>
+        </div>
+        <p class="p" style="margin-top:8px;font-size:12.5px;">Section 43 of the IT Act creates civil liability for accessing a computer system without permission, downloading or extracting data, introducing a virus, or damaging data. Compensation can be claimed under Section 43A from bodies corporate possessing sensitive personal data.</p>
+        <p class="p" style="font-size:12.5px;">Section 66 makes the same conduct a <em>criminal offence</em> where done dishonestly or fraudulently, punishable with imprisonment up to three years, or fine up to Rs. 5 lakh, or both.</p>
+      </div>
+      <div>
+        <div class="h2">▶ Section 43 vs Section 66 — IT Act</div>
+        <table>
+          <thead><tr><th>Aspect</th><th>S. 43 (Civil)</th><th>S. 66 (Criminal)</th></tr></thead>
+          <tbody>
+            <tr><td class="tb">Nature</td><td>Civil wrong</td><td>Criminal offence</td></tr>
+            <tr><td class="tb">Mental Element</td><td>None; mere unauthorised access suffices</td><td>Dishonest or fraudulent intention required</td></tr>
+            <tr><td class="tb">Remedy</td><td>Compensation / damages</td><td>Up to 3 yrs + Rs. 5 lakh fine</td></tr>
+            <tr><td class="tb">Forum</td><td>Adjudicating Officer or civil court</td><td>Police investigation; criminal court</td></tr>
+          </tbody>
+        </table>
+        <div class="nbox" style="margin-top:7px;"><span class="nb">Note:</span> Unauthorised access to a computer database may also amount to theft under Section 303 BNS (successor to Section 378 IPC), since courts have recognised that data and electronic records may constitute 'movable property' capable of being stolen.</div>
+        <div class="h2" style="margin-top:10px;">▶ Insider vs Outsider Data Theft</div>
+        <table>
+          <thead><tr><th>Feature</th><th>Insider Theft</th><th>Outsider Theft</th></tr></thead>
+          <tbody>
+            <tr><td class="tb">Typical Actor</td><td>Employee/contractor with legitimate access</td><td>External hacker without authorised access</td></tr>
+            <tr><td class="tb">Primary IT Act Provisions</td><td>S. 66, read with S. 72 (breach of confidentiality)</td><td>Ss. 43, 66, 66B, 70 (protected systems)</td></tr>
+            <tr><td class="tb">DPDP Act</td><td>May trigger breach notification</td><td>Triggers breach notification obligations</td></tr>
+            <tr><td class="tb">Civil Remedy</td><td>Injunction, damages, termination</td><td>Compensation under S. 43A; civil suit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ibox" style="margin-top:8px;">
+      <div class="ibox-h"><svg width="13" height="13" viewBox="0 0 20 20" fill="white"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="white" stroke-width="1.8"/><line x1="5" y1="7" x2="15" y2="7" stroke="white" stroke-width="1.4"/></svg> Illustration</div>
+      <div class="ibox-b">A former employee retains login credentials after resignation and accesses the customer database to extract contact details, later sold to a marketing firm. This is unauthorised access under Section 43 (civil liability), an offence under Section 66 if done dishonestly, a breach of confidentiality under Section 72 (if applicable), and triggers the company's obligation under Section 8(6) of the DPDP Act to notify the Data Protection Board and affected customers.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 6 — 9.4   ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.4 Ransomware and Malware Attacks">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">06</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.4&nbsp; Ransomware and Malware Attacks</div>
+    <p class="p">Malware (malicious software) covers viruses, worms, trojans, spyware and ransomware — software designed to damage, disrupt, or gain unauthorised access to a computer system. Ransomware encrypts an organisation's files or locks its systems, with the attacker demanding payment, usually in cryptocurrency, for restoration. CERT-In has repeatedly flagged ransomware as a major threat to Indian organisations, particularly in healthcare, manufacturing and financial services.</p>
+    <div class="c2" style="gap:16px;align-items:start;">
+      <div>
+        <div class="h2">▶ Anatomy of a Ransomware Attack</div>
+        <div class="fw">
+          <div class="fs n">📧 Entry: Phishing email, compromised VPN/RDP, or unpatched vulnerability</div>
+          <div class="fa">↓</div>
+          <div class="fs t">↔ Lateral Movement: Attacker spreads across network, often undetected for weeks</div>
+          <div class="fa">↓</div>
+          <div class="fs n">📤 Exfiltration: Sensitive data copied out before encryption (double extortion)</div>
+          <div class="fa">↓</div>
+          <div class="fs t">🔒 Encryption: Files locked; ransom demanded for decryption key</div>
+          <div class="fa">↓</div>
+          <div class="fs n">⚠ Extortion: Threat to publish stolen data if ransom unpaid</div>
+        </div>
+        <div class="nbox" style="margin-top:7px;"><span class="nb">Ransom Payment:</span> No Indian law expressly criminalises ransom payment. However, where the recipient is a sanctioned entity, payment may attract liability under the PMLA, 2002 and the UAPA, 1967.</div>
+      </div>
+      <div>
+        <div class="h2">▶ Legal Provisions Applicable</div>
+        <table>
+          <thead><tr><th>Provision</th><th>Application</th></tr></thead>
+          <tbody>
+            <tr><td class="tb">S. 43(c)–(e), IT Act</td><td>Civil liability for introducing a virus or computer contaminant and for damaging data.</td></tr>
+            <tr><td class="tb">S. 66, IT Act</td><td>Criminal liability where the act under S. 43 is done dishonestly or fraudulently.</td></tr>
+            <tr><td class="tb">S. 66F, IT Act</td><td>Cyber terrorism — where the act threatens India's unity, integrity or security; punishable with life imprisonment.</td></tr>
+            <tr><td class="tb">S. 308, BNS (Extortion)</td><td>Ransom demand putting victim in fear of injury to obtain property.</td></tr>
+            <tr><td class="tb">S. 8(6), DPDP Act</td><td>Personal data breach notification if data is exfiltrated or encrypted.</td></tr>
+          </tbody>
+        </table>
+        <div class="ibox" style="margin-top:8px;">
+          <div class="ibox-h"><svg width="13" height="13" viewBox="0 0 20 20" fill="white"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="white" stroke-width="1.8"/><line x1="5" y1="7" x2="15" y2="7" stroke="white" stroke-width="1.4"/></svg> Illustration</div>
+          <div class="ibox-b">A manufacturer's production servers are encrypted, with a ransom note demanding Bitcoin within 72 hours. The company should: report to CERT-In within six hours (S.70B); assess whether personal data was exfiltrated, triggering DPDP Act notification (S.8(6)); file a police complaint citing Ss. 43 and 66 IT Act (and 66F if facts warrant); and take legal advice before any ransom decision, given PMLA and sanctions risk.</div>
+        </div>
+        <div class="nbox" style="margin-top:6px;"><span class="nb">Note:</span> S. 66F carries imprisonment for life and applies only where the requisite intent — to threaten India's sovereignty — is established. Most commercial ransomware attacks are prosecuted under Ss. 43, 66 and 66B/66C.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 7 — 9.5   ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.5 Identity Theft and Impersonation">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">07</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.5&nbsp; Identity Theft and Impersonation</div>
+    <p class="p">Identity theft involves the fraudulent or dishonest use of another person's identifying information — Aadhaar number, PAN, bank details, login credentials, or digital signature — typically for financial gain or to harm the victim. Impersonation extends this to creating a false identity, including fake profiles, websites, or deepfake content (Section 9.6).</p>
+    <div class="h2">▶ Statutory Provisions</div>
+    <table>
+      <thead><tr><th style="width:28%">Provision</th><th>What it Covers</th><th style="width:24%">Punishment</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">Section 66C, IT Act</td><td>Fraudulent/dishonest use of another's electronic signature, password or unique identification feature.</td><td>Up to 3 yrs + fine up to Rs. 1 lakh</td></tr>
+        <tr><td class="tb">Section 66D, IT Act</td><td>Cheating by personation using a computer resource or communication device.</td><td>Up to 3 yrs + fine up to Rs. 1 lakh</td></tr>
+        <tr><td class="tb">Section 319, BNS</td><td>Cheating by personation — fake email, website, social media account or online identity used to deceive.</td><td>Up to 5 yrs + fine</td></tr>
+        <tr><td class="tb">Ss 204–205, BNS</td><td>Impersonation of a public servant — relevant where fraudsters pose as police/customs/tax officials online.</td><td>Up to 3 yrs + fine</td></tr>
+      </tbody>
+    </table>
+    <div class="h2" style="margin-top:10px;">▶ Quick Decision Guide</div>
+    <div class="ds">Used YOUR password / signature / Aadhaar / ID without consent? &nbsp;→&nbsp; <strong>Section 66C (Identity Theft)</strong></div>
+    <div class="da">↓</div>
+    <div class="ds">PRETENDED TO BE YOU online to cheat a third party? &nbsp;→&nbsp; <strong>Section 66D (Personation)</strong></div>
+    <div class="da">↓</div>
+    <div class="ds">Both may apply if a fraudster steals an identifier AND impersonates the victim before a third party</div>
+    <div class="ibox" style="margin-top:8px;">
+      <div class="ibox-h"><svg width="13" height="13" viewBox="0 0 20 20" fill="white"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="white" stroke-width="1.8"/><line x1="5" y1="7" x2="15" y2="7" stroke="white" stroke-width="1.4"/></svg> Illustration</div>
+      <div class="ibox-b">A fraudster creates a fake Instagram profile using a victim's photos and details, soliciting money from friends/family by claiming financial distress. This attracts S. 66C (unauthorised use of identifying features) and S. 66D (cheating by personation), plus S. 319 BNS. If morphed intimate images are used, Ss. 66E and 67A IT Act may also apply. Practical steps: report the fake profile to the platform and on cybercrime.gov.in; notify the bank if accounts are compromised; preserve screenshots with timestamps/URLs before reporting; for Aadhaar-related theft, also complain to UIDAI under the Aadhaar Act, 2016.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 8 — 9.6   ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.6 Cyber Harassment and Deepfakes">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">08</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.6&nbsp; Cyber Harassment and Deepfakes</div>
+    <p class="p">Cyber harassment covers online stalking, threatening or obscene messages, repeated unwanted contact, and non-consensual sharing of private images. Deepfakes — synthetic audio, video or images generated using AI to appear authentic — are a rapidly growing dimension of cyber harassment, with significant implications for individuals and organisations.</p>
+    <div class="c2" style="gap:16px;align-items:start;">
+      <div>
+        <div class="h2">▶ Conduct &amp; Applicable Provisions</div>
+        <table>
+          <thead><tr><th>Conduct</th><th>Provisions</th></tr></thead>
+          <tbody>
+            <tr><td>Online stalking — monitoring or repeated unwanted contact despite disinterest</td><td class="tb">S. 78, BNS</td></tr>
+            <tr><td>Obscene/threatening anonymous messages</td><td class="tb">S. 351(4) BNS; S. 67 IT Act</td></tr>
+            <tr><td>Voyeurism — capturing/transmitting private images without consent</td><td class="tb">S. 77 BNS; S. 66E IT Act</td></tr>
+            <tr><td>Non-consensual sharing of intimate images</td><td class="tb">Ss. 66E, 67A IT Act; S. 77 BNS</td></tr>
+            <tr><td>Sexually coloured remarks/insulting modesty via electronic means</td><td class="tb">S. 79, BNS</td></tr>
+          </tbody>
+        </table>
+        <div class="nbox" style="margin-top:7px;"><span class="nb">2025 Update:</span> MeitY amended the IT Rules, 2021 to introduce a statutory definition of 'synthetically generated information' and impose due diligence and labelling obligations on social media intermediaries.</div>
+      </div>
+      <div>
+        <div class="h2">▶ Deepfakes — Quick Decision Guide</div>
+        <p class="p" style="font-size:12.5px;">India has no standalone deepfake law. Conduct involving deepfakes is addressed through existing IT Act and BNS provisions, supplemented by amendments to the IT Rules.</p>
+        <div class="sbox" style="border-left-color:#b07d00;background:#fdf6e3;">
+          <div class="sbox-t" style="color:#6b4d00;">Deepfakes — Route Map</div>
+          <div class="sli"><div class="sli-d" style="color:#b07d00;">▶</div><div class="sli-t"><strong>Sexually explicit/intimate content:</strong> Ss. 66E/67A IT Act and S. 77 BNS; report to platform/police and seek urgent takedown.</div></div>
+          <div class="sli"><div class="sli-d" style="color:#b07d00;">▶</div><div class="sli-t"><strong>Impersonates to defraud</strong> (e.g., fake executive video ordering fund transfer): Ss. 66C/66D IT Act and S. 319 BNS; treat as financial fraud (see 9.2).</div></div>
+          <div class="sli"><div class="sli-d" style="color:#b07d00;">▶</div><div class="sli-t"><strong>Damages reputation only:</strong> consider defamation remedies (9.8) plus takedown under the amended IT Rules.</div></div>
+          <div class="sli"><div class="sli-d" style="color:#b07d00;">▶</div><div class="sli-t"><strong>Always preserve the content</strong> (download/screen-record with timestamps) before reporting, since takedown may remove evidence.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 9 — 9.7   ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.7 Insider Threats and Cloud Security Incidents">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">09</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.7&nbsp; Insider Threats and Cloud Security Incidents</div>
+    <p class="p">An insider threat arises where a person with authorised access — an employee, former employee, contractor, or vendor — misuses that access to cause harm, through data theft, sabotage, or facilitating an external attack. Cloud security incidents arise where data hosted with a third-party cloud provider is compromised. Because insiders typically hold legitimate credentials, the key legal question is often whether access or use of data exceeded the scope of authorisation, and whether contractual confidentiality obligations were breached.</p>
+    <div class="c3">
+      <div class="card" style="border-top:3px solid #b07d00;"><div class="card-t" style="color:#6b4d00;">⚠ Malicious Insider</div><div class="card-p">Deliberate misuse for personal gain or revenge — e.g., employee downloads customer database before resigning and sells it to a competitor.</div></div>
+      <div class="card" style="border-top:3px solid #1B6F9A;"><div class="card-t">⚡ Negligent Insider</div><div class="card-p">Unintentional exposure through carelessness (the largest category) — e.g., emailing customer PAN numbers to wrong recipient or leaving a cloud storage bucket public.</div></div>
+      <div class="card" style="border-top:3px solid #0D2055;"><div class="card-t">🔑 Compromised Insider</div><div class="card-p">Employee credentials stolen/misused by an external attacker — e.g., malware on a laptop captures login credentials later used to access internal systems.</div></div>
+    </div>
+    <div class="h2" style="margin-top:8px;">▶ Legal Provisions</div>
+    <table>
+      <thead><tr><th style="width:33%">Provision</th><th>Relevance to Insider &amp; Cloud Incidents</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">S. 72, IT Act</td><td>Breach of confidentiality — persons who, having secured access under powers conferred by the IT Act, disclose material without consent.</td></tr>
+        <tr><td class="tb">S. 72A, IT Act</td><td>Disclosure of personal information obtained under a service contract, without consent, intending to cause wrongful loss or gain.</td></tr>
+        <tr><td class="tb">Ss. 43/43A &amp; 66, IT Act</td><td>Civil liability under S.43/43A where insider access exceeds authorisation; criminal under S. 66 if dishonest.</td></tr>
+        <tr><td class="tb">S. 8(6), DPDP Act</td><td>Breach notification to the Data Protection Board and affected Data Principals, regardless of whether breach originated from insider, outsider, or cloud provider.</td></tr>
+        <tr><td class="tb">Contractual remedies (NDA/employment)</td><td>Civil suit for damages and injunctive relief — often the most immediate remedy pending criminal investigation.</td></tr>
+      </tbody>
+    </table>
+    <div class="nbox" style="margin-top:7px;"><span class="nb">Cloud — Shared Responsibility:</span> The DPDP Act does not allow a Data Fiduciary to displace its obligations onto a Data Processor (such as a cloud provider); the Data Fiduciary remains accountable for compliance, including processing carried out on its behalf.</div>
+    <div class="ibox" style="margin-top:7px;">
+      <div class="ibox-h"><svg width="13" height="13" viewBox="0 0 20 20" fill="white"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="white" stroke-width="1.8"/><line x1="5" y1="7" x2="15" y2="7" stroke="white" stroke-width="1.4"/></svg> Illustration</div>
+      <div class="ibox-b">A misconfigured cloud storage bucket leaves customer data publicly accessible for weeks before discovery. Even though the misconfiguration was the organisation's own error, it, as Data Fiduciary, remains responsible for notifying the Data Protection Board and affected individuals under S.8(6) DPDP Act, and may face liability under Ss. 43/43A IT Act if reasonable security practices were not followed.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 10 — 9.8  ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.8 Online Defamation">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">10</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.8&nbsp; Online Defamation</div>
+    <p class="p">Online defamation involves the publication of false statements harming a person's or organisation's reputation through digital media — social media posts, reviews, blogs, or websites. Indian law treats defamation as both a civil wrong and a criminal offence, and online defamation is addressed through ordinary defamation law read with the IT Act's intermediary liability provisions.</p>
+    <table>
+      <thead><tr><th style="width:22%">Aspect</th><th>Civil Defamation</th><th>Criminal Defamation</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">Governing Law</td><td>Law of Torts</td><td>S. 356, BNS (successor to Ss. 499/500 IPC)</td></tr>
+        <tr><td class="tb">Remedy</td><td>Damages and/or injunction</td><td>Imprisonment up to 2 yrs, fine, or both</td></tr>
+        <tr><td class="tb">Burden / Defences</td><td>Prove publication, identification, harm; defences: truth, fair comment, privilege</td><td>Additional mental element required; truth a defence only if for public good</td></tr>
+        <tr><td class="tb">Forum</td><td>Civil court</td><td>Criminal court, on complaint</td></tr>
+        <tr><td class="tb">Typical Use</td><td>Removal of defamatory content/reviews + compensation</td><td>Personal defamation — sometimes misused alongside civil remedies</td></tr>
+      </tbody>
+    </table>
+    <div class="nbox" style="margin-top:7px;"><span class="nb">Intermediary Safe Harbour:</span> Platforms generally enjoy 'safe harbour' under S. 79 IT Act if they meet IT Rules 2021 due diligence requirements. The Supreme Court held in <em>Shreya Singhal v Union of India</em> (2015) that the obligation to act arises on receipt of a court order or government notification — not a private complaint — to avoid private censorship.</div>
+    <div class="sbox" style="margin-top:8px;">
+      <div class="sbox-t">Practical Route for Businesses Facing Online Defamation</div>
+      <div class="sli"><div class="sli-d">•</div><div class="sli-t">Send a takedown request to the platform's Grievance Officer (mandatory under IT Rules) with evidence of falsity.</div></div>
+      <div class="sli"><div class="sli-d">•</div><div class="sli-t">If unaddressed, approach a court for an injunction directing removal and, where needed, identification of the anonymous author ('John Doe'/Ashok Kumar order).</div></div>
+      <div class="sli"><div class="sli-d">•</div><div class="sli-t">Pursue civil damages where defamation caused quantifiable commercial harm.</div></div>
+      <div class="sli"><div class="sli-d">•</div><div class="sli-t">Reserve criminal complaints under S. 356 BNS for egregious cases; courts caution against using criminal defamation as a harassment tool.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 11 — 9.9  ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.9 Legal Responses and Remedial Measures">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">11</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.9&nbsp; Legal Responses and Remedial Measures</div>
+    <p class="p">Cyber incidents can give rise to remedies under several frameworks at once — criminal, civil, and regulatory. These remedies operate independently and may proceed simultaneously, each within its own applicable timelines.</p>
+    <table>
+      <thead><tr><th style="width:35%">Remedy</th><th>Where Available / Outcome</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">Criminal Complaint / FIR</td><td>Police/cyber crime cell; e-FIR via cybercrime.gov.in; investigation, arrest, prosecution, recovery of funds/devices</td></tr>
+        <tr><td class="tb">IT Act Adjudication / Civil Suit</td><td>Adjudicating Officer (S. 46) for compensation under Ss. 43/43A; or civil court for damages and injunctions</td></tr>
+        <tr><td class="tb">Data Protection Board Complaint</td><td>Inquiry into DPDP Act breaches; penalties on Data Fiduciary up to Rs. 250 crore per instance</td></tr>
+        <tr><td class="tb">Sectoral Regulator / Consumer Complaint</td><td>RBI/SEBI/IRDAI for regulatory inquiry and directions; Consumer Disputes Redressal Commission for deficiency in service</td></tr>
+      </tbody>
+    </table>
+    <div class="h2" style="margin-top:10px;">▶ Decision Framework — Which Remedy to Pursue?</div>
+    <div class="ds">🚨 <strong>Ongoing/imminent threat</strong> (active ransomware, account takeover, spreading content) → containment, platform takedown, and police complaint</div>
+    <div class="da">↓</div>
+    <div class="ds">💸 <strong>Incident occurred; recovery of loss is the issue</strong> → civil suit, IT Act adjudication (Ss. 43/43A), or consumer complaint</div>
+    <div class="da">↓</div>
+    <div class="ds">🔐 <strong>Personal data involved</strong> → DPDP Act breach notification (S. 8(6)) — mandatory and time-sensitive</div>
+    <div class="da">↓</div>
+    <div class="ds">🏛 <strong>Regulatory direction/investigation</strong> → sectoral regulator (RBI/SEBI/IRDAI) and Data Protection Board</div>
+    <div class="ins" style="margin-top:10px;">
+      <div><div class="ins-l">KEY POINT</div><div class="ins-t">The criminal process under the BNS/IT Act and the civil/regulatory processes under the IT Act, DPDP Act, and sectoral frameworks operate independently of one another and may proceed simultaneously, each within its own applicable timelines.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════╗
+     ║  PAGE 12 — 9.10 ║
+     ╚══════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.10 Interface — Criminal Law, Consumer Protection">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">12</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h1">9.10&nbsp; Interface with Criminal Law, Consumer Protection &amp; Regulatory Frameworks</div>
+    <p class="p">This concluding section maps how the categories of cybercrime examined in this chapter interact with general criminal law, consumer protection, and sectoral regulatory frameworks.</p>
+    <div class="c2" style="gap:16px;align-items:start;">
+      <div>
+        <div class="h2">▶ Criminal Law (BNS, 2023)</div>
+        <p class="p" style="font-size:12.5px;">Since 1 July 2024, the BNS has replaced the IPC and the BNSS has replaced the CrPC. The BNS has no separate 'cyber crimes' chapter; instead, traditional offences — cheating, intimidation, stalking, voyeurism, defamation, forgery, theft — apply to acts committed electronically, alongside the IT Act's technology-specific offences. Most cybercrime FIRs cite both BNS and IT Act provisions together (e.g., phishing fraud registered under Ss. 318/319 BNS read with Ss. 66C/66D IT Act).</p>
+        <div class="h2">▶ Consumer Protection Law</div>
+        <p class="p" style="font-size:12.5px;">The Consumer Protection Act, 2019 provides an additional remedy where a cyber incident involves a deficiency in service by a bank, e-commerce platform, or telecom operator.</p>
+        <table>
+          <thead><tr><th>Scenario</th><th>Consumer Protection Angle</th></tr></thead>
+          <tbody>
+            <tr><td>Bank delays acting on fraud; funds withdrawn before freeze</td><td>Deficiency if bank failed RBI's prescribed timeframes</td></tr>
+            <tr><td>E-commerce data breach exposes payment information</td><td>Deficiency for failure to maintain reasonable security</td></tr>
+            <tr><td>SIM swap without adequate verification facilitates OTP interception</td><td>Deficiency against telecom operator</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="h2">▶ Sectoral Regulatory Frameworks</div>
+        <table>
+          <thead><tr><th>Sector</th><th>Regulator</th><th>Key Obligation</th></tr></thead>
+          <tbody>
+            <tr><td class="tb">Banking/NBFCs</td><td>RBI</td><td>Cyber security framework; incident reporting; customer liability for unauthorised transactions</td></tr>
+            <tr><td class="tb">Securities Market</td><td>SEBI</td><td>Cyber security and resilience framework; incident reporting timelines</td></tr>
+            <tr><td class="tb">Insurance</td><td>IRDAI</td><td>Information/cyber security guidelines; breach reporting</td></tr>
+            <tr><td class="tb">Critical Infrastructure</td><td>NCIIPC (S.70A)</td><td>Designation of 'protected systems'; additional security obligations</td></tr>
+          </tbody>
+        </table>
+        <div class="ins" style="margin-top:8px;">
+          <div><div class="ins-l">KEY INSIGHT</div><div class="ins-t">One incident can simultaneously trigger obligations under the IT Act, BNS, DPDP Act, sectoral frameworks, and consumer protection law — each with its own timeline and forum.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════╗
+     ║  PAGE 13 — 9.10 Summary ║
+     ╚══════════════════════════╝ -->
+<div class="page" data-document-role="page" data-label="9.10 One Incident Multiple Frameworks">
+  <svg class="bg-svg" viewBox="0 0 893 1263" xmlns="http://www.w3.org/2000/svg"><path d="M893,0 L893,320 C820,280 780,200 810,130 C840,60 880,30 893,0Z" fill="#1B6F9A" opacity="0.18"/><path d="M893,0 C870,25 845,8 825,50 C805,92 828,155 800,260 C785,310 760,350 740,400 L893,400Z" fill="#1fb8c8" opacity="0.22"/><path d="M893,0 C883,13 873,3 867,25 C859,50 868,95 852,205 C843,262 828,318 813,380 L893,380Z" fill="#6dd9a0" opacity="0.35"/><path d="M893,0 C887,9 882,1 879,17 C873,37 879,75 866,180 C858,238 845,295 832,360 L893,360Z" fill="#b8f0a0" opacity="0.28"/></svg>
+  <div class="pgn">13</div>
+  <div class="pg" style="padding-top:38px;">
+    <div class="h2" style="font-size:17px;margin-bottom:6px;">One Incident, Multiple Frameworks</div>
+    <p class="p">A single incident — illustrated here using a phishing-driven breach at a bank — can simultaneously trigger all of the following frameworks, each running independently and in parallel:</p>
+    <table>
+      <thead><tr><th style="width:22%">Framework</th><th style="width:30%">Trigger</th><th>Action Required</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">IT Act, 2000</td><td>Unauthorised access (S.43/66); identity theft if credentials misused (S.66C/66D)</td><td>Report to CERT-In within <strong>6 hours</strong> (S.70B); preserve evidence</td></tr>
+        <tr><td class="tb">BNS, 2023</td><td>Cheating using stolen credentials (Ss. 318, 319)</td><td>Cooperate with the police; file an FIR</td></tr>
+        <tr><td class="tb">DPDP Act, 2023</td><td>Customer's personal data compromised</td><td>Notify Data Protection Board and customers (S.8(6))</td></tr>
+        <tr><td class="tb">RBI Framework</td><td>Cyber incident at a regulated entity</td><td>Report per RBI incident reporting timelines</td></tr>
+        <tr><td class="tb">Consumer Protection Act</td><td>Unauthorised debits</td><td>Process complaints per the RBI liability framework</td></tr>
+      </tbody>
+    </table>
+    <!-- DARK INSIGHT BLOCK -->
+    <div style="background:#0D2055;border-radius:6px;padding:15px 18px;margin:12px 0;display:flex;gap:12px;align-items:flex-start;">
+      <div style="font-size:22px;flex-shrink:0;">💡</div>
+      <div>
+        <div style="font-family:'Times New Roman',Times,serif;font-size:12.5px;font-weight:bold;color:#6ec6e0;margin-bottom:4px;">KEY INSIGHT</div>
+        <div style="font-family:'Times New Roman',Times,serif;font-size:12.5px;color:rgba(255,255,255,.9);line-height:1.55;">A single cyber incident may simultaneously trigger obligations and remedies under the IT Act, the BNS, the DPDP Act, and applicable sectoral and consumer protection frameworks. Identifying the correct category of cybercrime is the essential first step toward a coordinated legal and business response.</div>
+      </div>
+    </div>
+    <!-- Quick Reference -->
+    <div style="background:#f0f4fa;border:1px solid #c0cede;border-radius:5px;padding:12px 16px;">
+      <div style="font-family:'Times New Roman',Times,serif;font-size:13px;font-weight:bold;color:#0D2055;margin-bottom:8px;">Quick Reference — Key Contacts &amp; Portals</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;align-items:center;gap:7px;"><div style="background:#0D2055;color:#fff;border-radius:3px;padding:3px 9px;font-family:'Times New Roman',Times,serif;font-size:13px;font-weight:bold;">1930</div><div style="font-family:'Times New Roman',Times,serif;font-size:12px;color:#333;">National Cyber Crime Helpline</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><div style="background:#1B6F9A;color:#fff;border-radius:3px;padding:3px 9px;font-family:'Times New Roman',Times,serif;font-size:11.5px;">cybercrime.gov.in</div><div style="font-family:'Times New Roman',Times,serif;font-size:12px;color:#333;">NCRP Reporting Portal</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><div style="background:#1B6F9A;color:#fff;border-radius:3px;padding:3px 9px;font-family:'Times New Roman',Times,serif;font-size:11.5px;">cert-in.org.in</div><div style="font-family:'Times New Roman',Times,serif;font-size:12px;color:#333;">CERT-In (6-hr reporting)</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><div style="background:#0D2055;color:#fff;border-radius:3px;padding:3px 9px;font-family:'Times New Roman',Times,serif;font-size:11.5px;">UIDAI</div><div style="font-family:'Times New Roman',Times,serif;font-size:12px;color:#333;">Aadhaar-related identity theft</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════╗
+     ║  PAGE 14 — SECTION END  ║
+     ╚══════════════════════════╝ -->
+<div class="dark-page" data-document-role="page" data-label="Chapter 09 End Section">
+  <!-- Swoosh on dark page -->
+  <svg style="position:absolute;top:0;right:0;width:460px;height:360px;" viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg">
+    <path d="M460,0 C420,30 370,10 340,60 C310,110 345,175 310,260 C295,300 270,330 250,360 L460,360Z" fill="#1B6F9A" opacity="0.45"/>
+    <path d="M460,0 C440,20 420,5 405,40 C388,78 405,130 385,230 C375,275 360,320 345,360 L460,360Z" fill="#1fb8c8" opacity="0.35"/>
+    <path d="M460,0 C452,14 445,3 440,28 C433,55 442,100 428,200 C420,255 408,310 398,360 L460,360Z" fill="#6dd9a0" opacity="0.4"/>
+    <path d="M460,0 C456,10 452,2 450,18 C446,40 451,80 440,175 C434,228 424,285 416,360 L460,360Z" fill="#b8f0a0" opacity="0.3"/>
+  </svg>
+  <div class="pgn-white" style="position:absolute;top:22px;right:28px;font-family:'Times New Roman',Times,serif;font-size:13px;color:rgba(255,255,255,.6);">14</div>
+  <!-- Centred content -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;padding:0 60px;">
+    <div style="font-size:80px;font-weight:bold;color:rgba(255,255,255,.1);font-family:'Times New Roman',Times,serif;line-height:1;margin-bottom:20px;">09</div>
+    <div style="font-size:28px;font-weight:bold;color:#fff;font-family:'Times New Roman',Times,serif;margin-bottom:8px;">Chapter Summary</div>
+    <div style="width:60px;height:2px;background:#6ec6e0;margin:0 auto 20px auto;"></div>
+    <div style="font-size:13.5px;color:rgba(255,255,255,.8);line-height:1.7;font-family:'Times New Roman',Times,serif;max-width:560px;margin:0 auto;">Cybercrime encompasses a family of distinct wrongs — financial fraud, data theft, ransomware, identity theft, cyber harassment, deepfakes, insider threats, and online defamation — each with its own legal elements, applicable statutes, and available remedies under Indian law. A single cyber incident may simultaneously trigger obligations under the IT Act, the BNS, the DPDP Act, and applicable sectoral and consumer protection frameworks. Identifying the correct category is the essential first step toward a coordinated legal and business response.</div>
+    <div style="margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <span style="background:rgba(255,255,255,.12);color:#fff;font-family:'Times New Roman',Times,serif;font-size:11.5px;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.2);">IT Act, 2000</span>
+      <span style="background:rgba(255,255,255,.12);color:#fff;font-family:'Times New Roman',Times,serif;font-size:11.5px;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.2);">BNS, 2023</span>
+      <span style="background:rgba(255,255,255,.12);color:#fff;font-family:'Times New Roman',Times,serif;font-size:11.5px;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.2);">DPDP Act, 2023</span>
+      <span style="background:rgba(255,255,255,.12);color:#fff;font-family:'Times New Roman',Times,serif;font-size:11.5px;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.2);">Consumer Protection Act, 2019</span>
+      <span style="background:rgba(255,255,255,.12);color:#fff;font-family:'Times New Roman',Times,serif;font-size:11.5px;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.2);">RBI / SEBI / IRDAI</span>
+      <span style="background:rgba(255,255,255,.12);color:#fff;font-family:'Times New Roman',Times,serif;font-size:11.5px;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.2);">CERT-In</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
